@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Woongkyu Park</title>
+<meta name="claude:search" content="Personal homepage of a computer vision and embedded systems engineer at GITC. It opens on a small convolutional network that trains live in the browser and shows the forward pass and backpropagation, then lists work experience, a tech stack with icons and six projects from 2012 to 2025 with result charts, demo clips and photos that open enlarged. Petrol and orange instrument-panel look with wide display type, light and dark themes. Similar to an engineer's portfolio or CV site.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.16.0/devicon.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Hanken+Grotesk:wght@100..900&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* Instrument panel at night: a live lidar sweep on a petrol screen, wide squarish caps, a rounded screen for every picture, orange for what is live or clickable. */
+:root{color-scheme:light;--bg:#f2f5f3;--ink:#0b2630;--mute:#53686d;--line:#d2dbd8;--panel:#e4ebe8;--accent:#ad4c00;
+--night:#082229;--ivory:#f2eee3;--haze:#a3b8b6;--hot:#ff8a1e;
+--display:"Anybody","Arial Black","Helvetica Neue",Arial,sans-serif;--text:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;
+--m:clamp(8px,1.1vw,16px);--pad:clamp(18px,3.4vw,52px);--gut:calc(var(--m) + var(--pad));--rad:clamp(18px,2.2vw,30px);--r2:clamp(12px,1.3vw,18px);--ease:cubic-bezier(.2,.7,.2,1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#06181d;--ink:#e4eeeb;--mute:#8fa6a8;--line:#17333b;--panel:#0c272f;--accent:#ffa24a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#06181d;--ink:#e4eeeb;--mute:#8fa6a8;--line:#17333b;--panel:#0c272f;--accent:#ffa24a}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.58 var(--text);-webkit-font-smoothing:antialiased}
+a{color:inherit}button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+::selection{background:var(--hot);color:#0b2630}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:9px 16px 8px;border:1.5px solid currentColor;border-radius:999px;background:none;font:600 condensed 15px/1 var(--display);letter-spacing:.02em;white-space:nowrap;cursor:pointer;transition:background-color .25s,color .25s,border-color .25s}
+.pill:hover,.pill[aria-pressed="true"]{background:var(--hot);border-color:var(--hot);color:#0b2630}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:absolute;z-index:40;top:var(--m);left:var(--m);right:var(--m);height:60px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 var(--pad);border-radius:calc(var(--rad)*.72);color:var(--ivory);transition:color .3s,background-color .3s,box-shadow .3s}
+.js .top{position:fixed}
+.top.over,.top.solid{-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4)}
+.top.over{background:rgba(5,24,30,.74)}
+.top.solid{color:var(--ink);background:color-mix(in srgb,var(--bg) 78%,transparent);box-shadow:0 0 0 1px var(--line)}
+.mark{display:flex;align-items:center;gap:10px;font:800 semi-expanded 13.5px/1 var(--display);letter-spacing:.03em;text-transform:uppercase;text-decoration:none}
+.mark::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--hot)}
+.top nav{display:flex;gap:clamp(11px,2.4vw,30px)}
+.top nav a{position:relative;padding:8px 0;font:600 condensed 15px/1 var(--display);letter-spacing:.015em;text-decoration:none}
+.top nav a::after{content:"";position:absolute;left:0;right:0;bottom:1px;height:2px;border-radius:2px;background:var(--hot);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.top nav a:hover::after,.top nav a[aria-current]::after{transform:scaleX(1)}
+@media (max-width:540px){.mark span{display:none}.mark::after{content:"WP"}}
+@media (max-width:350px){.mark::after{content:none}.top nav{gap:9px}.top nav a{font-size:14px}}
+</style>
+<header class="top" id="bar">
+  <a class="mark" href="#top" aria-label="Woongkyu Park, back to top"><span>Woongkyu Park</span></a>
+  <nav aria-label="Sections"><a href="#experience">Experience</a><a href="#stack">Stack</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+</header>
+
+<style>
+.hero{position:relative;margin:var(--m);border-radius:var(--rad);overflow:hidden;color:var(--ivory);background:radial-gradient(120% 95% at 58% 46%,#0c2f38 0,var(--night) 50%,#04151a 100%);display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"p l c" "v v v" "n n n" "m m m";column-gap:clamp(16px,2vw,28px);padding:calc(64px + 3vw) var(--pad) 0}
+.hero h1{grid-area:n;position:relative;margin:0;font:800 expanded var(--fs)/.84 var(--display);letter-spacing:-.015em;text-transform:uppercase;white-space:nowrap;--fs:min(calc((100vw - 2*var(--gut))/11.62),9.8rem)}
+.hero h1 span{display:inline-block;animation:nameIn 1.3s cubic-bezier(.16,.84,.24,1) both}
+.hero h1 span+span{animation-delay:.14s}
+@keyframes nameIn{from{opacity:0;font-stretch:50%;transform:translateY(.16em)}}
+#net{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity 1.2s}
+.hero.on #net{opacity:1}
+.portrait{grid-area:p;position:relative;align-self:start;width:clamp(84px,8.4vw,118px);aspect-ratio:1;margin:4px 0 0 4px}
+.portrait img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 22%;box-shadow:0 0 0 3px var(--night),0 0 0 4.5px var(--hot)}
+.lead{grid-area:l;position:relative;align-self:start;max-width:31em;margin:6px 0 0;font-size:clamp(1.03rem,1.34vw,1.22rem);line-height:1.5;text-wrap:pretty}
+.phase{grid-area:c;position:relative;justify-self:end;align-self:start;display:grid;gap:14px;margin:6px 0 0;text-align:right}
+.ph{margin:0;opacity:.28;transition:opacity .3s}
+.ph b{display:block;font:800 expanded clamp(1rem,1.75vw,1.6rem)/1 var(--display);text-transform:uppercase}
+.ph span{display:block;margin-top:6px;font:400 clamp(.94rem,1.12vw,1.06rem)/1.3 "STIX Two Text","Cambria Math",Cambria,Georgia,"Times New Roman",serif;color:var(--haze)}
+.ph.f b{color:#8fd8d0}
+.ph.b b{color:var(--hot)}
+.phase[data-on="f"] .f,.phase[data-on="b"] .b{opacity:1}
+.pipe{grid-area:v;height:calc((100vw - 2*var(--gut))*.185 + 46px);max-height:350px;margin:clamp(8px,1.2vw,18px) 0 clamp(4px,.8vw,12px)}
+.meta{grid-area:m;position:relative;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px;margin-top:clamp(14px,1.6vw,22px);padding:16px 0 clamp(18px,2vw,26px);border-top:1px solid rgba(242,238,227,.2)}
+.meta dl{display:flex;flex-wrap:wrap;gap:12px clamp(24px,4.4vw,64px);margin:0}
+.meta dt{font:500 condensed 14px/1.3 var(--display);letter-spacing:.02em;color:var(--haze)}
+.meta dd{margin:2px 0 0;font-weight:500}
+.meta dd a{text-decoration-color:var(--hot);text-decoration-thickness:1.5px;text-underline-offset:4px}
+.sim{display:flex;align-items:center;gap:18px;margin-left:auto}
+.sim p{margin:0;max-width:30em;text-align:right;font:500 condensed 14px/1.45 var(--display);letter-spacing:.02em;color:var(--haze)}
+.sim b{font-weight:600;color:var(--ivory);font-variant-numeric:tabular-nums}
+@media (max-width:860px){
+.hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"p" "n" "l" "c" "v" "m";padding-top:calc(62px + 4vw)}
+.portrait{margin-bottom:20px}
+.hero h1{white-space:normal;--fs:calc((100vw - 2*var(--gut))/7.85)}
+.hero h1 span{display:block}
+.lead{margin-top:16px}
+.phase{justify-self:start;display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:28px;text-align:left}
+.ph b{font-size:.8rem}
+.pipe{height:min(calc((100vw - 2*var(--gut))*.57 + 16px),330px);margin:12px 0 4px}
+.sim{width:100%;justify-content:space-between}
+.sim p{text-align:left}
+}
+@media (max-width:560px){.ph span{display:none}}
+</style>
+<main>
+<section class="hero" id="top">
+  <h1><span>Woongkyu</span> <span>Park</span></h1>
+  <canvas id="net" aria-hidden="true"></canvas>
+  <figure class="portrait"><img src="img/portrait.jpg" alt="Portrait of Woongkyu Park" width="118" height="118"></figure>
+  <p class="lead">I work on computer vision and embedded systems: efficient ConvNets, 3D object detection on point clouds, and camera and CAN-bus software for vehicles.</p>
+  <div class="phase" id="phase" data-on="f">
+    <p class="ph f"><b>Forward pass</b><span><i>a</i> = ReLU(<i>W</i> ∗ <i>x</i> + <i>b</i>)</span></p>
+    <p class="ph b"><b>Backpropagation</b><span>∂<i>L</i>/∂<i>W</i> = ∂<i>L</i>/∂<i>a</i> · ∂<i>a</i>/∂<i>z</i> · ∂<i>z</i>/∂<i>W</i></span></p>
+  </div>
+  <div class="pipe" id="pipe" aria-hidden="true"></div>
+  <div class="meta">
+    <dl>
+      <div><dt>Affiliation</dt><dd>GITC</dd></div>
+      <div><dt>Location</dt><dd>Gyeongsan, Republic of Korea</dd></div>
+      <div><dt>Email</dt><dd><a href="mailto:backprop@yu.ac.kr">backprop@yu.ac.kr</a></dd></div>
+    </dl>
+    <div class="sim">
+      <p>A small ConvNet learning to read seven-segment digits, live in your browser<span id="live" hidden><br>Step <b id="rstep">0</b>, loss <b id="rloss">2.30</b>, accuracy <b id="racc">10%</b></span></p>
+      <button class="pill" id="reset" type="button" hidden>Reset weights</button>
+    </div>
+  </div>
+</section>
+
+<style>
+.sec{max-width:1560px;margin:0 auto;padding:clamp(80px,10.5vw,150px) var(--gut) 0}
+.sec h2,.end h2{margin:0;font:800 expanded clamp(2.1rem,6.6vw,5.4rem)/.86 var(--display);letter-spacing:-.015em;text-transform:uppercase;white-space:nowrap}
+@supports (animation-timeline:view()){.kin{animation:widen linear both;animation-timeline:view();animation-range:entry 0% cover 34%}@keyframes widen{from{font-stretch:50%}}}
+.dur,.yr,.org,.kind{font-family:var(--display);font-stretch:75%;letter-spacing:.015em}
+.xp{list-style:none;margin:clamp(30px,4.2vw,58px) 0 0;padding:0}
+.xr{display:grid;grid-template-columns:minmax(0,210px) 26px minmax(0,1fr);column-gap:clamp(12px,2vw,30px);padding-bottom:clamp(36px,4.6vw,64px)}
+.xr:last-child{padding-bottom:0}
+.when{display:flex;flex-direction:column;align-items:flex-end;gap:3px;padding-top:3px;text-align:right}
+.yr{font-weight:650;font-size:1.12rem;line-height:1.3;font-variant-numeric:tabular-nums}
+.dur{font-weight:500;font-size:.94rem;color:var(--mute)}
+.live{display:inline-flex;align-items:center;gap:8px;font:650 condensed .94rem/1.3 var(--display);letter-spacing:.02em;color:var(--accent)}
+.rail{position:relative}
+.rail::before{content:"";position:absolute;left:50%;top:0;bottom:calc(-1 * clamp(36px,4.6vw,64px));width:2px;margin-left:-1px;background:var(--line)}
+.xr:first-child .rail::before{top:14px}
+.xr:last-child .rail::before{bottom:auto;height:14px}
+.rail::after{content:"";position:absolute;left:50%;top:7px;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:2.5px solid var(--ink);background:var(--bg)}
+.now .rail::after{border-color:var(--hot);background:var(--hot);animation:ping 2.4s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,138,30,.55)}70%,100%{box-shadow:0 0 0 12px rgba(255,138,30,0)}}
+.what h3{margin:0;font-size:clamp(1.24rem,2.1vw,1.62rem);font-weight:700;line-height:1.2;letter-spacing:-.012em;text-wrap:balance}
+.org{margin:5px 0 0;font-weight:500;font-size:1rem;color:var(--mute)}
+.foci{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px clamp(18px,2.6vw,36px);margin:20px 0 0;padding:20px clamp(18px,2.2vw,28px);list-style:none;border-radius:var(--r2);background:var(--panel)}
+.foci li{font-size:.94rem;line-height:1.5;color:var(--mute)}
+.foci b{display:block;margin-bottom:4px;font-size:1rem;font-weight:650;color:var(--ink)}
+.note{margin:12px 0 0;max-width:44em;color:var(--mute)}
+.note a{color:var(--ink);text-decoration-color:var(--hot);text-decoration-thickness:1.5px;text-underline-offset:4px}
+.note a:hover{color:var(--accent)}
+@media (max-width:760px){
+.xr{grid-template-columns:22px minmax(0,1fr);column-gap:14px}
+.when{grid-column:2;flex-direction:row;align-items:baseline;gap:12px;text-align:left;padding:0 0 6px}
+.rail{grid-column:1;grid-row:1/span 2}
+.what{grid-column:2}
+.foci{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+<section class="sec" id="experience">
+  <h2 class="kin">Experience</h2>
+  <ol class="xp">
+    <li class="xr now">
+      <div class="when"><span class="yr">Since 2026.11</span><span class="live">Current</span></div>
+      <div class="rail" aria-hidden="true"></div>
+      <div class="what">
+        <h3>Gyeongbuk IT Convergence Industry Technology Institute</h3>
+        <p class="org">GITC</p>
+      </div>
+    </li>
+    <li class="xr">
+      <div class="when"><span class="yr">2025.04 – 2026.11</span><span class="dur">1 yr 8 mo</span></div>
+      <div class="rail" aria-hidden="true"></div>
+      <div class="what">
+        <h3>Valeo Mobility Korea Co., Ltd.</h3>
+        <p class="org">Senior Discipline Engineer, System, Gyeongsan branch</p>
+        <ul class="foci">
+          <li><b>In-cabin radar</b>System design from requirements and function analysis for a radar-based vehicle interior system.</li>
+          <li><b>Radar data augmentation</b>Researched GAN-based generation to extend scarce radar data, and how usable the generated data is for training.</li>
+          <li><b>Parking computer vision</b>Function and system architecture design for a camera-based parking system.</li>
+        </ul>
+      </div>
+    </li>
+    <li class="xr">
+      <div class="when"><span class="yr">2015.06 – 2019.03</span><span class="dur">3 yr 10 mo</span></div>
+      <div class="rail" aria-hidden="true"></div>
+      <div class="what">
+        <h3>Yeungnam University Industry-Academic Cooperation Foundation</h3>
+        <p class="org">Researcher</p>
+        <p class="note">Embedded team projects in this period: <a href="#adaptive-beam">Adaptive Driving Beam System</a> and <a href="#camera-monitor">Vehicle Camera Monitor System</a>.</p>
+      </div>
+    </li>
+    <li class="xr">
+      <div class="when"><span class="yr">2014.10 – 2015.03</span><span class="dur">6 mo</span></div>
+      <div class="rail" aria-hidden="true"></div>
+      <div class="what">
+        <h3>Yeungnam University Industry-Academic Cooperation Foundation</h3>
+        <p class="org">Researcher</p>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<style>
+.stk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px clamp(16px,2.4vw,34px);margin-top:clamp(30px,4.2vw,58px)}
+.stk h3{margin:0 0 12px;font:600 condensed 1.06rem/1.3 var(--display);letter-spacing:.015em;color:var(--mute)}
+.stk ul{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.stk li{display:flex;align-items:center;gap:13px;min-height:52px;padding:8px 16px;border-radius:14px;background:var(--panel);font-weight:600;transition:background-color .25s,color .25s,transform .35s var(--ease)}
+.stk li:hover{background:var(--ink);color:var(--bg);transform:translateX(6px)}
+.stk li i{flex:none;width:26px;font-size:25px;line-height:1;text-align:center}
+.stk li svg{flex:none;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:900px){.stk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:400px){.stk li{padding:8px 12px;gap:10px;font-size:.94rem}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></symbol>
+  <symbol id="i-imgs" viewBox="0 0 24 24"><path d="M4 15V4h13M8 8h12v12H8zM8 17l3.5-3.5 2.5 2.5 2-2 4 4"/></symbol>
+  <symbol id="i-mask" viewBox="0 0 24 24"><path d="M4 5h3M10.5 5h3M17 5h3M20 8v2.5M20 14v2.5M20 19h-3M13.5 19h-3M7 19H4M4 16v-2.5M4 10V8M8 15.5l1.6-6 5.4-1.5 2 4.5-3.2 4z"/></symbol>
+  <symbol id="i-road" viewBox="0 0 24 24"><path d="M9 3L4 21M15 3l5 18M12 4.5v3M12 10.5v3M12 16.5v3"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></symbol>
+  <symbol id="i-dsp" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M8.6 12c.9-2.6 1.8-2.6 2.7 0s1.8 2.6 2.7 0 .9-1.3 1.4-1.3M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 4v3M14 4v3M10 17v3M14 17v3M4 10h3M4 14h3M17 10h3M17 14h3"/></symbol>
+  <symbol id="i-rtos" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.2 2"/></symbol>
+  <symbol id="i-bus" viewBox="0 0 24 24"><path d="M3 9h18M3 15h18M7 9V5M17 9V5M12 15v4"/></symbol>
+</svg>
+<section class="sec" id="stack">
+  <h2 class="kin">Stack</h2>
+  <div class="stk">
+    <div><h3>Vision and ML</h3><ul>
+      <li><i class="devicon-python-plain" aria-hidden="true"></i>Python</li>
+      <li><i class="devicon-pytorch-original" aria-hidden="true"></i>PyTorch</li>
+      <li><i class="devicon-opencv-plain" aria-hidden="true"></i>OpenCV</li>
+      <li><svg aria-hidden="true"><use href="#i-cube"/></svg>OpenPCDet</li>
+    </ul></div>
+    <div><h3>Data</h3><ul>
+      <li><svg aria-hidden="true"><use href="#i-imgs"/></svg>ImageNet</li>
+      <li><svg aria-hidden="true"><use href="#i-mask"/></svg>MS-COCO</li>
+      <li><svg aria-hidden="true"><use href="#i-road"/></svg>KITTI</li>
+    </ul></div>
+    <div><h3>Languages and OS</h3><ul>
+      <li><i class="devicon-c-plain" aria-hidden="true"></i>C</li>
+      <li><i class="devicon-cplusplus-plain" aria-hidden="true"></i>C++</li>
+      <li><i class="devicon-linux-plain" aria-hidden="true"></i>Linux</li>
+      <li><i class="devicon-ubuntu-plain" aria-hidden="true"></i>Ubuntu</li>
+    </ul></div>
+    <div><h3>Embedded</h3><ul>
+      <li><svg aria-hidden="true"><use href="#i-cam"/></svg>Ambarella A9AQ</li>
+      <li><svg aria-hidden="true"><use href="#i-dsp"/></svg>TI DM6437</li>
+      <li><svg aria-hidden="true"><use href="#i-chip"/></svg>MSP430</li>
+      <li><svg aria-hidden="true"><use href="#i-rtos"/></svg>µC/OS-III</li>
+      <li><svg aria-hidden="true"><use href="#i-bus"/></svg>CAN</li>
+    </ul></div>
+  </div>
+</section>
+
+<style>
+.sh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 24px}
+.filters{display:flex;gap:6px;margin-bottom:.35em}
+.filters sup{font-size:.72em;margin-left:1px;opacity:.75}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(40px,5vw,72px) clamp(18px,2.4vw,34px);margin:clamp(30px,4.2vw,58px) 0 0;padding:0;list-style:none}
+.pj{grid-column:span 6;min-width:0;scroll-margin-top:88px}
+.pj.w7{grid-column:span 7}.pj.w5{grid-column:span 5}
+.grid.one .pj{grid-column:span 6}
+.pj[hidden]{display:none}
+.screen{position:relative;display:grid;height:clamp(230px,25.5vw,356px);border-radius:var(--r2);overflow:hidden;background:#04151a;outline:1px solid var(--line);outline-offset:-1px}
+.screen.duo{grid-template-columns:1fr 1fr;gap:1px;background:#cfd8d5}
+.thumb{position:relative;display:block;min-width:0;min-height:0;width:100%;height:100%;padding:0;border:0;background:#04151a;overflow:hidden;cursor:zoom-in}
+.thumb img,.thumb video{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.thumb:hover img,.thumb:hover video{transform:scale(1.035)}
+.thumb.paper{background:#fff}
+.thumb.paper img{object-fit:contain;padding:clamp(10px,1.4vw,20px)}
+.thumb::after{content:"";position:absolute;inset:14px;pointer-events:none;opacity:0;transform:scale(1.05);transition:opacity .25s,transform .4s var(--ease);--c:var(--hot);--l:20px;--t:2.5px;background:linear-gradient(var(--c) 0 0) left top/var(--l) var(--t),linear-gradient(var(--c) 0 0) left top/var(--t) var(--l),linear-gradient(var(--c) 0 0) right top/var(--l) var(--t),linear-gradient(var(--c) 0 0) right top/var(--t) var(--l),linear-gradient(var(--c) 0 0) left bottom/var(--l) var(--t),linear-gradient(var(--c) 0 0) left bottom/var(--t) var(--l),linear-gradient(var(--c) 0 0) right bottom/var(--l) var(--t),linear-gradient(var(--c) 0 0) right bottom/var(--t) var(--l);background-repeat:no-repeat}
+.thumb:hover::after,.thumb:focus-visible::after{opacity:1;transform:none}
+.tag{position:absolute;left:10px;bottom:10px;padding:5px 11px 4px;border-radius:999px;background:rgba(8,34,41,.86);color:var(--ivory);font:600 condensed 13px/1.2 var(--display);letter-spacing:.02em}
+.dia{background:var(--panel)}
+.dia svg{display:block;width:100%;height:100%}
+.dia .wire{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-dasharray:5 6;animation:flow 1.6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-22}}
+.dia .node{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}
+.dia .core{fill:#082229}
+.dia text{font:600 15px var(--display);font-stretch:75%;letter-spacing:.02em;fill:var(--ink);text-anchor:middle}
+.dia .big{font:800 22px var(--display);font-stretch:125%;fill:#f2eee3}
+.dia .sub{fill:#a3b8b6;font-weight:500}
+.kind{display:flex;flex-wrap:wrap;gap:4px 14px;margin:18px 0 0;font-weight:600;font-size:1rem;color:var(--mute)}
+.kind .yr{font-size:1rem;color:var(--ink)}
+.pj h3{margin:5px 0 0;font-size:clamp(1.24rem,2vw,1.6rem);font-weight:700;line-height:1.2;letter-spacing:-.012em;text-wrap:balance}
+.pj:target h3{color:var(--accent)}
+.pj p{margin:9px 0 0;max-width:38em;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:15px 0 0;padding:0;list-style:none}
+.tags li{padding:4px 12px 3px;border-radius:999px;background:var(--panel);font:500 condensed .9rem/1.45 var(--display);letter-spacing:.02em}
+@media (max-width:960px){.pj.w7,.pj.w5{grid-column:span 6}}
+@media (max-width:640px){.grid .pj,.grid.one .pj{grid-column:1/-1}.screen{height:auto;aspect-ratio:3/2}}
+</style>
+<section class="sec" id="projects">
+  <div class="sh">
+    <h2 class="kin">Projects</h2>
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button class="pill" type="button" data-f="all" aria-pressed="true">All <sup>6</sup></button>
+      <button class="pill" type="button" data-f="vision" aria-pressed="false">Vision <sup>3</sup></button>
+      <button class="pill" type="button" data-f="embedded" aria-pressed="false">Embedded <sup>3</sup></button>
+    </div>
+  </div>
+  <ol class="grid" id="grid">
+    <li class="pj w7" id="channel-attention" data-k="vision" style="view-transition-name:pj-1">
+      <div class="screen duo">
+        <button class="thumb paper" type="button" data-kind="img" data-src="img/latency.png" data-cap="ImageNet-1k top-1 accuracy against latency"><img src="img/latency.png" alt="Line chart of ImageNet-1k top-1 accuracy against latency for five ConvNet and transformer backbones"><span class="tag">Chart</span></button>
+        <button class="thumb paper" type="button" data-kind="img" data-src="img/coco.png" data-cap="COCO box and mask AP with Mask R-CNN and Cascade Mask R-CNN"><img src="img/coco.png" alt="Table of COCO box and mask average precision for Swin, ConvNeXt and the proposed backbone"><span class="tag">Table</span></button>
+      </div>
+      <div class="kind"><span class="yr">2025</span><span>Vision</span></div>
+      <h3>A Latency-Efficient Integration of Channel Attention for ConvNets</h3>
+      <p>Evaluated on ImageNet classification and MS-COCO object detection, measured against latency.</p>
+      <ul class="tags"><li>ConvNet</li><li>Channel attention</li><li>ImageNet</li><li>MS-COCO</li></ul>
+    </li>
+    <li class="pj w5" id="kitti-detection" data-k="vision" style="view-transition-name:pj-2">
+      <div class="screen">
+        <button class="thumb" type="button" data-kind="video" data-src="img/kitti.mp4" data-poster="img/kitti-poster.jpg" data-cap="KITTI demo: camera view above, lidar points with detected boxes below"><video src="img/kitti.mp4" poster="img/kitti-poster.jpg" muted loop playsinline preload="metadata" aria-label="Detection demo on a KITTI driving sequence"></video><span class="tag">Clip, 11 s</span></button>
+      </div>
+      <div class="kind"><span class="yr">2022</span><span>Vision</span></div>
+      <h3>3D Object Detection using KITTI Dataset</h3>
+      <p>My role was changing the pipeline, built on OpenPCDet.</p>
+      <ul class="tags"><li>Point cloud</li><li>OpenPCDet</li><li>KITTI</li><li>Ubuntu 18.04</li></ul>
+    </li>
+    <li class="pj w5" id="lidar-analysis" data-k="vision" style="view-transition-name:pj-3">
+      <div class="screen">
+        <button class="thumb" type="button" data-kind="img" data-src="img/lidar.png" data-cap="Lidar point cloud sample"><img src="img/lidar.png" alt="Top-down view of a lidar point cloud with concentric scan rings"><span class="tag">Scan</span></button>
+      </div>
+      <div class="kind"><span class="yr">2020.06 – 2022.08</span><span>Vision</span></div>
+      <h3>Lidar / Image Signal Processing S/W Technology Analysis</h3>
+      <p>Technology analysis of lidar and image signal processing software.</p>
+      <ul class="tags"><li>Lidar</li><li>Image signal processing</li></ul>
+    </li>
+    <li class="pj w7" id="camera-monitor" data-k="embedded" style="view-transition-name:pj-4">
+      <div class="screen dia" role="img" aria-label="Diagram: three camera inputs go into the Ambarella A9AQ, which draws the on-screen display and drives three LCD outputs">
+        <svg viewBox="0 0 640 340" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <path class="wire" d="M140 68H195V170H250"/><path class="wire" d="M140 170H250"/><path class="wire" d="M140 272H195V170"/>
+          <path class="wire" d="M390 170H445V68H500"/><path class="wire" d="M390 170H500"/><path class="wire" d="M445 170V272H500"/>
+          <rect class="node" x="28" y="42" width="112" height="52" rx="12"/><rect class="node" x="28" y="144" width="112" height="52" rx="12"/><rect class="node" x="28" y="246" width="112" height="52" rx="12"/>
+          <rect class="node" x="500" y="42" width="112" height="52" rx="12"/><rect class="node" x="500" y="144" width="112" height="52" rx="12"/><rect class="node" x="500" y="246" width="112" height="52" rx="12"/>
+          <rect class="core" x="250" y="96" width="140" height="148" rx="18"/>
+          <text x="84" y="73">Camera 1</text><text x="84" y="175">Camera 2</text><text x="84" y="277">Camera 3</text>
+          <text x="556" y="73">LCD 1</text><text x="556" y="175">LCD 2</text><text x="556" y="277">LCD 3</text>
+          <text class="big" x="320" y="166">A9AQ</text><text class="sub" x="320" y="192">On-screen display</text>
+        </svg>
+      </div>
+      <div class="kind"><span class="yr">2017.06 – 2019.05</span><span>Embedded, team</span></div>
+      <h3>Vehicle Camera Monitor System</h3>
+      <p>My role was the on-screen display: icons, drawing guidelines, and a shorter OSD calculation time.</p>
+      <ul class="tags"><li>Ambarella A9AQ</li><li>Linux, g++</li><li>3 ch camera in</li><li>3 ch LCD out</li></ul>
+    </li>
+    <li class="pj w7" id="adaptive-beam" data-k="embedded" style="view-transition-name:pj-5">
+      <div class="screen">
+        <button class="thumb" type="button" data-kind="video" data-src="img/adb.mp4" data-poster="img/adb-poster.jpg" data-cap="Night road footage with detection boxes"><video src="img/adb.mp4" poster="img/adb-poster.jpg" muted loop playsinline preload="metadata" aria-label="Night road footage with detection boxes"></video><span class="tag">Clip, 19 s</span></button>
+      </div>
+      <div class="kind"><span class="yr">2015.06 – 2016.05</span><span>Embedded, team</span></div>
+      <h3>Adaptive Driving Beam System</h3>
+      <p>My role was encapsulating and decapsulating CAN signals, and modifying the system working flow.</p>
+      <ul class="tags"><li>TI DM6437</li><li>Code Composer 3.3</li><li>CAN</li></ul>
+    </li>
+    <li class="pj w5" id="street-lamp" data-k="embedded" style="view-transition-name:pj-6">
+      <div class="screen">
+        <button class="thumb" type="button" data-kind="img" data-src="img/lamp.jpg" data-cap="Hardware setup photo"><img src="img/lamp.jpg" alt="Microcontroller board with sensor cables and a breadboard on a desk"><span class="tag">Photo</span></button>
+      </div>
+      <div class="kind"><span class="yr">2012.09 – 2012.12</span><span>Embedded, team</span></div>
+      <h3>Smart Street Lamp System</h3>
+      <p>My role was sensor control: temperature and humidity, photoresistor and motion detector.</p>
+      <ul class="tags"><li>MSP430F5438A</li><li>µC/OS-III</li><li>IAR Workbench</li></ul>
+    </li>
+  </ol>
+</section>
+</main>
+
+<style>
+.end{position:relative;margin:clamp(84px,11vw,160px) var(--m) var(--m);padding:clamp(48px,7vw,104px) var(--pad) clamp(20px,2.2vw,28px);border-radius:var(--rad);overflow:hidden;color:var(--ivory);background:radial-gradient(110% 130% at 82% 112%,#0d323c 0,var(--night) 52%,#04151a 100%)}
+.end::before{content:"";position:absolute;inset:0;pointer-events:none;background:rgba(143,216,208,.1);-webkit-mask-image:linear-gradient(90deg,#000 30px,transparent 30px),linear-gradient(#000 30px,transparent 30px),linear-gradient(112deg,transparent 46%,#000 100%);mask-image:linear-gradient(90deg,#000 30px,transparent 30px),linear-gradient(#000 30px,transparent 30px),linear-gradient(112deg,transparent 46%,#000 100%);-webkit-mask-size:38px 38px,38px 38px,100% 100%;mask-size:38px 38px,38px 38px,100% 100%;-webkit-mask-composite:source-in;mask-composite:intersect}
+.end>*{position:relative}
+.end h2{font-size:clamp(1.7rem,6.4vw,5.4rem)}
+.mailrow{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin:clamp(22px,3vw,40px) 0 0}
+.mail{padding-bottom:7px;font:700 clamp(1.4rem,4.3vw,3.4rem)/1.1 var(--display);letter-spacing:-.01em;text-decoration:none;background:linear-gradient(var(--hot) 0 0) left bottom/0 3px no-repeat,linear-gradient(rgba(242,238,227,.32) 0 0) left bottom/100% 3px no-repeat;transition:background-size .55s var(--ease)}
+.mail:hover{background-size:100% 3px,100% 3px}
+.fine{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;margin-top:clamp(48px,7vw,96px);padding-top:16px;border-top:1px solid rgba(242,238,227,.2);font:500 condensed 14.5px/1.4 var(--display);letter-spacing:.02em;color:var(--haze)}
+.fine a{text-underline-offset:3px}
+dialog#lb{width:min(1180px,94vw);height:min(88vh,840px);max-width:none;max-height:none;padding:0;border:0;border-radius:var(--r2);overflow:hidden;background:var(--night);color:var(--ivory);opacity:0;transform:scale(.96);transition:opacity .28s,transform .4s var(--ease),overlay .4s allow-discrete,display .4s allow-discrete}
+dialog#lb[open]{display:flex;flex-direction:column;opacity:1;transform:none}
+@starting-style{dialog#lb[open]{opacity:0;transform:scale(.96)}}
+dialog#lb::backdrop{background:rgba(3,14,18,0);transition:background-color .4s,overlay .4s allow-discrete,display .4s allow-discrete}
+dialog#lb[open]::backdrop{background:rgba(3,14,18,.84)}
+@starting-style{dialog#lb[open]::backdrop{background:rgba(3,14,18,0)}}
+#lb .bar{flex:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 10px 10px 18px;font:500 condensed 15px/1.3 var(--display);letter-spacing:.02em;color:var(--haze)}
+#lb .stage{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;background:#000}
+#lb .stage.paper{background:#fff;padding:clamp(12px,2vw,28px)}
+#lb .stage img,#lb .stage video{display:block;width:100%;height:100%;object-fit:contain}
+@media (max-width:640px){dialog#lb{height:min(74vh,calc(94vw + 58px))}}
+</style>
+<footer class="end" id="contact">
+  <h2 class="kin">Get in touch</h2>
+  <p class="mailrow"><a class="mail" href="mailto:backprop@yu.ac.kr">backprop@yu.ac.kr</a><button class="pill" id="copy" type="button">Copy address</button></p>
+  <div class="fine"><span>GITC, Gyeongsan, Republic of Korea</span><span>Updated 2026.12</span><a href="#top">Back to top</a></div>
+</footer>
+
+<dialog id="lb" aria-label="Enlarged figure">
+  <div class="bar"><span id="lbcap"></span><button class="pill" type="button" id="lbx">Close</button></div>
+  <div class="stage" id="lbst"></div>
+</dialog>
+
+<script>
+/* Page behaviour: header state, clips, filters, enlarged figures, copy. */
+(() => {
+  const d = document, $ = (s, c = d) => c.querySelector(s), $$ = (s, c = d) => [...c.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const bar = $('#bar'), hero = $('#top');
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(e => bar.classList.toggle('solid', !e[0].isIntersecting), {rootMargin: '-70px 0px 0px 0px'}).observe(hero);
+    const over = () => bar.classList.toggle('over', window.scrollY > 6); addEventListener('scroll', over, {passive: true}); over();
+    const links = {}; $$('.top nav a').forEach(a => links[a.getAttribute('href').slice(1)] = a);
+    const spy = new IntersectionObserver(es => es.forEach(e => {
+      const a = links[e.target.id]; if (!a) return;
+      if (e.isIntersecting) { Object.values(links).forEach(x => x.removeAttribute('aria-current')); a.setAttribute('aria-current', 'true'); }
+      else a.removeAttribute('aria-current');
+    }), {rootMargin: '-42% 0px -52% 0px'});
+    ['experience', 'stack', 'projects', 'contact'].forEach(id => { const s = d.getElementById(id); if (s) spy.observe(s); });
+    const vio = new IntersectionObserver(es => es.forEach(e => {
+      const v = e.target;
+      if (e.isIntersecting && !reduce) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause();
+    }), {threshold: .3});
+    $$('.thumb video').forEach(v => vio.observe(v));
+  }
+
+  const grid = $('#grid'), fb = $$('.filters button'), tiles = $$('#grid > li');
+  fb.forEach(b => b.addEventListener('click', () => {
+    const f = b.dataset.f, run = () => {
+      fb.forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+      tiles.forEach(t => t.hidden = !(f === 'all' || t.dataset.k === f));
+      grid.classList.toggle('one', f !== 'all');
+    };
+    if (d.startViewTransition && !reduce) { try { d.startViewTransition(run); } catch (e) { run(); } } else run();
+  }));
+
+  const lb = $('#lb'), st = $('#lbst'), cap = $('#lbcap');
+  const closeLb = () => { if (lb.open) lb.close(); };
+  $$('.thumb').forEach(t => t.addEventListener('click', () => {
+    st.textContent = '';
+    let e;
+    if (t.dataset.kind === 'video') {
+      e = d.createElement('video'); e.src = t.dataset.src; e.poster = t.dataset.poster || ''; e.controls = true; e.loop = true; e.muted = true; e.playsInline = true; e.autoplay = !reduce;
+      e.addEventListener('loadedmetadata', () => { e.style.maxWidth = e.videoWidth * 1.7 + 'px'; e.style.maxHeight = e.videoHeight * 1.7 + 'px'; });
+    } else {
+      e = d.createElement('img'); e.alt = t.dataset.cap || '';
+      e.addEventListener('load', () => { e.style.maxWidth = e.naturalWidth * 1.7 + 'px'; e.style.maxHeight = e.naturalHeight * 1.7 + 'px'; });
+      e.src = t.dataset.src;
+    }
+    st.className = 'stage' + (t.classList.contains('paper') ? ' paper' : '');
+    st.appendChild(e); cap.textContent = t.dataset.cap || '';
+    if (lb.showModal) lb.showModal();
+  }));
+  $('#lbx').addEventListener('click', closeLb);
+  lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+  lb.addEventListener('close', () => { const v = $('video', st); if (v) v.pause(); });
+
+  const cp = $('#copy'), mail = $('.mail');
+  if (cp) cp.addEventListener('click', () => {
+    const say = t => { cp.textContent = t; setTimeout(() => cp.textContent = 'Copy address', 1800); };
+    const pick = () => { const r = d.createRange(); r.selectNodeContents(mail); const s = getSelection(); s.removeAllRanges(); s.addRange(r); say('Selected, press Ctrl+C'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(mail.textContent).then(() => say('Copied'), pick); else pick();
+  });
+})();
+
+/* A tiny ConvNet with hand-written backpropagation: 3 conv layers, global average pooling, softmax. It trains on seven-segment digits drawn on the fly. */
+function makeNet() {
+  const gauss = () => { let u = 0; while (!u) u = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(6.283185307 * Math.random()); };
+  const SEG = [[-.25, -.5, .25, -.5], [.25, -.5, .25, 0], [.25, 0, .25, .5], [-.25, .5, .25, .5], [-.25, 0, -.25, .5], [-.25, -.5, -.25, 0], [-.25, 0, .25, 0]];
+  const DIG = [63, 6, 91, 79, 102, 109, 125, 7, 127, 111];
+  const C1 = 6, C2 = 12, C3 = 16, NC = 10;
+  const P = {};
+  const par = (name, n, std) => { const w = new Float32Array(n); if (std) for (let i = 0; i < n; i++) w[i] = gauss() * std; P[name] = {w, g: new Float32Array(n), m: new Float32Array(n), v: new Float32Array(n)}; };
+  const init = () => {
+    par('w1', C1 * 9, Math.sqrt(2 / 9)); par('b1', C1, 0);
+    par('w2', C2 * C1 * 9, Math.sqrt(2 / (C1 * 9))); par('b2', C2, 0);
+    par('w3', C3 * C2 * 9, Math.sqrt(2 / (C2 * 9))); par('b3', C3, 0);
+    par('wf', NC * C3, Math.sqrt(1 / C3)); par('bf', NC, 0);
+    net.step = 0; net.loss = 2.3; net.acc = .1;
+  };
+  /* activations and gradients of the last sample */
+  const x = new Float32Array(256), z1 = new Float32Array(C1 * 256), p1 = new Float32Array(C1 * 64), z2 = new Float32Array(C2 * 64), p2 = new Float32Array(C2 * 16), z3 = new Float32Array(C3 * 16), gp = new Float32Array(C3), prob = new Float32Array(NC);
+  const d1 = new Float32Array(C1 * 256), dp1 = new Float32Array(C1 * 64), d2 = new Float32Array(C2 * 64), dp2 = new Float32Array(C2 * 16), d3 = new Float32Array(C3 * 16), dx = new Float32Array(256), dl = new Float32Array(NC);
+
+  function digit(out) {
+    const k = Math.random() * 10 | 0, bits = DIG[k];
+    const h = 9.5 + 3 * Math.random(), sx = h * (.94 + .26 * Math.random()), sl = -.04 + .24 * Math.random(), th = .62 + .5 * Math.random(), br = .78 + .22 * Math.random();
+    const half = sx * .25 + Math.abs(sl) * h * .5 + th, cx = 8 + (Math.random() * 2 - 1) * Math.max(0, 7.2 - half), cy = 8 + (Math.random() * 2 - 1) * Math.max(0, 7.2 - h * .5 - th), ns = .03 + .05 * Math.random();
+    const sg = [];
+    for (let s = 0; s < 7; s++) if (bits >> s & 1) {
+      const q = SEG[s], ex = (q[2] - q[0]) * .11, ey = (q[3] - q[1]) * .11, ya = (q[1] + ey) * h, yb = (q[3] - ey) * h;
+      sg.push(cx + (q[0] + ex) * sx - sl * ya, cy + ya, cx + (q[2] - ex) * sx - sl * yb, cy + yb, .8 + .2 * Math.random());
+    }
+    for (let py = 0; py < 16; py++) for (let px = 0; px < 16; px++) {
+      let v = 0; const X = px + .5, Y = py + .5;
+      for (let i = 0; i < sg.length; i += 5) {
+        const ax = sg[i], ay = sg[i + 1], bx = sg[i + 2] - ax, by = sg[i + 3] - ay;
+        let t = ((X - ax) * bx + (Y - ay) * by) / (bx * bx + by * by); t = t < 0 ? 0 : t > 1 ? 1 : t;
+        const ddx = X - ax - t * bx, ddy = Y - ay - t * by, e = (th + .5 - Math.sqrt(ddx * ddx + ddy * ddy)) * sg[i + 4];
+        if (e > v) v = e;
+      }
+      v = (v > 1 ? 1 : v) * br + gauss() * ns;
+      out[py * 16 + px] = v < 0 ? 0 : v > 1 ? 1 : v;
+    }
+    return k;
+  }
+  function conv(inp, inC, H, W, wgt, bias, outC, out) {
+    const HW = H * W;
+    for (let o = 0; o < outC; o++) {
+      const ob = o * HW; out.fill(bias[o], ob, ob + HW);
+      for (let c = 0; c < inC; c++) {
+        const ib = c * HW, wb = (o * inC + c) * 9;
+        for (let ky = 0; ky < 3; ky++) for (let kx = 0; kx < 3; kx++) {
+          const w = wgt[wb + ky * 3 + kx], dy = ky - 1, dxx = kx - 1, y0 = dy < 0 ? 1 : 0, y1 = dy > 0 ? H - 1 : H, x0 = dxx < 0 ? 1 : 0, x1 = dxx > 0 ? W - 1 : W;
+          for (let y = y0; y < y1; y++) { const oi = ob + y * W, ii = ib + (y + dy) * W + dxx; for (let xx = x0; xx < x1; xx++) out[oi + xx] += w * inp[ii + xx]; }
+        }
+      }
+    }
+  }
+  function convBack(inp, inC, H, W, wgt, outC, dout, dW, db, din) {
+    const HW = H * W; if (din) din.fill(0);
+    for (let o = 0; o < outC; o++) {
+      const ob = o * HW; let sb = 0; for (let i = 0; i < HW; i++) sb += dout[ob + i]; db[o] += sb;
+      for (let c = 0; c < inC; c++) {
+        const ib = c * HW, wb = (o * inC + c) * 9;
+        for (let ky = 0; ky < 3; ky++) for (let kx = 0; kx < 3; kx++) {
+          const w = wgt[wb + ky * 3 + kx], dy = ky - 1, dxx = kx - 1, y0 = dy < 0 ? 1 : 0, y1 = dy > 0 ? H - 1 : H, x0 = dxx < 0 ? 1 : 0, x1 = dxx > 0 ? W - 1 : W;
+          let g = 0;
+          for (let y = y0; y < y1; y++) { const oi = ob + y * W, ii = ib + (y + dy) * W + dxx;
+            for (let xx = x0; xx < x1; xx++) { const d = dout[oi + xx]; g += d * inp[ii + xx]; if (din) din[ii + xx] += w * d; } }
+          dW[wb + ky * 3 + kx] += g;
+        }
+      }
+    }
+  }
+  /* ReLU then 2x2 average pooling, and its backward pass */
+  function reluPool(z, C, H, W, out) {
+    const h = H >> 1, w = W >> 1;
+    for (let c = 0; c < C; c++) for (let y = 0; y < h; y++) for (let xx = 0; xx < w; xx++) {
+      const i = c * H * W + 2 * y * W + 2 * xx, a = z[i], b = z[i + 1], d = z[i + W], e = z[i + W + 1];
+      out[(c * h + y) * w + xx] = .25 * ((a > 0 ? a : 0) + (b > 0 ? b : 0) + (d > 0 ? d : 0) + (e > 0 ? e : 0));
+    }
+  }
+  function reluPoolBack(z, C, H, W, dout, dz) {
+    const h = H >> 1, w = W >> 1;
+    for (let c = 0; c < C; c++) for (let y = 0; y < h; y++) for (let xx = 0; xx < w; xx++) {
+      const i = c * H * W + 2 * y * W + 2 * xx, g = .25 * dout[(c * h + y) * w + xx];
+      dz[i] = z[i] > 0 ? g : 0; dz[i + 1] = z[i + 1] > 0 ? g : 0; dz[i + W] = z[i + W] > 0 ? g : 0; dz[i + W + 1] = z[i + W + 1] > 0 ? g : 0;
+    }
+  }
+  /* forward pass on x, returns loss for label y; leaves activations in z1..z3, prob */
+  function forward(y) {
+    conv(x, 1, 16, 16, P.w1.w, P.b1.w, C1, z1); reluPool(z1, C1, 16, 16, p1);
+    conv(p1, C1, 8, 8, P.w2.w, P.b2.w, C2, z2); reluPool(z2, C2, 8, 8, p2);
+    conv(p2, C2, 4, 4, P.w3.w, P.b3.w, C3, z3);
+    for (let c = 0; c < C3; c++) { let s = 0; for (let i = 0; i < 16; i++) { const a = z3[c * 16 + i]; if (a > 0) s += a; } gp[c] = s / 16; }
+    let mx = -1e9;
+    for (let k = 0; k < NC; k++) { let s = P.bf.w[k]; for (let c = 0; c < C3; c++) s += P.wf.w[k * C3 + c] * gp[c]; prob[k] = s; if (s > mx) mx = s; }
+    let sum = 0; for (let k = 0; k < NC; k++) { prob[k] = Math.exp(prob[k] - mx); sum += prob[k]; }
+    for (let k = 0; k < NC; k++) prob[k] /= sum;
+    return -Math.log(prob[y] + 1e-9);
+  }
+  /* backward pass: the chain rule from the loss back to the input, adding into the .g arrays */
+  function backward(y) {
+    for (let k = 0; k < NC; k++) dl[k] = prob[k] - (k === y ? 1 : 0);
+    for (let c = 0; c < C3; c++) {
+      let s = 0;
+      for (let k = 0; k < NC; k++) { P.wf.g[k * C3 + c] += dl[k] * gp[c]; s += P.wf.w[k * C3 + c] * dl[k]; }
+      for (let i = 0; i < 16; i++) d3[c * 16 + i] = z3[c * 16 + i] > 0 ? s / 16 : 0;
+    }
+    for (let k = 0; k < NC; k++) P.bf.g[k] += dl[k];
+    convBack(p2, C2, 4, 4, P.w3.w, C3, d3, P.w3.g, P.b3.g, dp2); reluPoolBack(z2, C2, 8, 8, dp2, d2);
+    convBack(p1, C1, 8, 8, P.w2.w, C2, d2, P.w2.g, P.b2.g, dp1); reluPoolBack(z1, C1, 16, 16, dp1, d1);
+    convBack(x, 1, 16, 16, P.w1.w, C1, d1, P.w1.g, P.b1.g, dx);
+  }
+  const zero = () => { for (const k in P) P[k].g.fill(0); };
+  function train(batch, lr) {
+    zero(); let L = 0, ok = 0;
+    for (let b = 0; b < batch; b++) {
+      const y = digit(x); L += forward(y);
+      let am = 0; for (let k = 1; k < NC; k++) if (prob[k] > prob[am]) am = k; if (am === y) ok++;
+      backward(y);
+    }
+    net.step++;
+    const b1 = .9, b2 = .999, c1 = 1 - Math.pow(b1, net.step), c2 = 1 - Math.pow(b2, net.step);
+    for (const k in P) { const q = P[k];
+      for (let i = 0; i < q.w.length; i++) { const g = q.g[i] / batch; q.m[i] = b1 * q.m[i] + (1 - b1) * g; q.v[i] = b2 * q.v[i] + (1 - b2) * g * g; q.w[i] -= lr * (q.m[i] / c1) / (Math.sqrt(q.v[i] / c2) + 1e-8); } }
+    const a = net.step < 12 ? 1 / net.step : .08;
+    net.loss += (L / batch - net.loss) * a; net.acc += (ok / batch - net.acc) * a;
+  }
+  const net = {C1, C2, C3, NC, P, x, z1, z2, z3, gp, prob, d1, d2, d3, dx, dl, digit, forward, backward, zero, train, init, step: 0, loss: 2.3, acc: .1};
+  init();
+  return net;
+}
+
+/* Hero: the network above, drawn while it trains. Mint is the forward pass, orange is the gradient coming back. */
+(() => {
+  const hero = document.getElementById('top'), cv = document.getElementById('net'), stageEl = document.getElementById('pipe'), phase = document.getElementById('phase');
+  if (!hero || !cv || !stageEl || !cv.getContext) return;
+  const ctx = cv.getContext('2d'); if (!ctx) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const net = makeNet(), {C1, C2, C3, NC} = net;
+  const KSTEPS = 40, BATCH = 8, LR = .008, TF = 1.1, TH = .35, TB = 1.1, TU = .7, TC = TF + TH + TB + TU, HN = 28;
+  const MINT = '143,216,208', HOT = '255,138,30', IVORY = '242,238,227', WA = [.05, .1, .18, .32];
+  const RES = [16, 16, 8, 4], CNT = [1, C1, C2, C3];
+  const LAB = ['Input, 16x16 pixels', 'Conv 1, 6 maps', 'Conv 2, 12 maps', 'Conv 3, 16 maps', 'Softmax, 10 classes', 'Cross-entropy loss'];
+
+  /* colour tables: activations (opaque, petrol to mint to ivory) and gradients (orange with alpha) */
+  const lutA = new Uint8ClampedArray(1024), lutG = new Uint8ClampedArray(1024);
+  for (let i = 0; i < 256; i++) {
+    const v = i / 255, a = Math.min(1, v / .7), b = Math.max(0, (v - .7) / .3), j = i * 4;
+    lutA[j] = 10 + 133 * a + 99 * b; lutA[j + 1] = 44 + 172 * a + 22 * b; lutA[j + 2] = 52 + 156 * a + 19 * b; lutA[j + 3] = 255;
+    lutG[j] = 255; lutG[j + 1] = 138 + 92 * v * v; lutG[j + 2] = 30 + 140 * v * v; lutG[j + 3] = 255 * Math.min(1, v * 1.4);
+  }
+  const mk = r => { const c = document.createElement('canvas'); c.width = c.height = r; return c; };
+  const tiles = RES.map((r, k) => Array.from({length: CNT[k]}, () => { const act = mk(r), grad = mk(r); return {act, grad, ac: act.getContext('2d'), gc: grad.getContext('2d'), img: new ImageData(r, r)}; }));
+  const snap = {A: RES.map((r, k) => new Float32Array(CNT[k] * r * r)), D: RES.map((r, k) => new Float32Array(CNT[k] * r * r)), prob: new Float32Array(NC).fill(.1), prev: new Float32Array(NC).fill(.1), dl: new Float32Array(NC), y: 0, loss: 2.3, bw: null};
+  const amax = a => { let m = 1e-9; for (let i = 0; i < a.length; i++) { const v = a[i] < 0 ? -a[i] : a[i]; if (v > m) m = v; } return m; };
+  function blit(c2, img, data, off, n, scale, lut, gamma) {
+    const d = img.data;
+    for (let i = 0; i < n; i++) { let v = Math.abs(data[off + i]) * scale; if (v > 1) v = 1; const q = (Math.pow(v, gamma) * 255 | 0) * 4, j = i * 4; d[j] = lut[q]; d[j + 1] = lut[q + 1]; d[j + 2] = lut[q + 2]; d[j + 3] = lut[q + 3]; }
+    c2.putImageData(img, 0, 0);
+  }
+  function paintStage(k, grad) {
+    const src = grad ? snap.D[k] : snap.A[k], n = RES[k] * RES[k], s = k === 0 && !grad ? 1 : 1 / amax(src);
+    tiles[k].forEach((t, i) => blit(grad ? t.gc : t.ac, t.img, src, i * n, n, s, grad ? lutG : lutA, grad ? (k ? .6 : 1.15) : .75));
+  }
+  /* one number per connection: the norm of a kernel (key 'w') or of its gradient (key 'g'), scaled to 0..1 per layer */
+  function strengths(key) {
+    const P = net.P, kn = (arr, n, len) => {
+      const o = new Float32Array(n); let mx = 1e-9;
+      for (let i = 0; i < n; i++) { let s = 0; for (let j = 0; j < len; j++) { const v = arr[i * len + j]; s += v * v; } o[i] = Math.sqrt(s); if (o[i] > mx) mx = o[i]; }
+      for (let i = 0; i < n; i++) o[i] /= mx; return o;
+    };
+    return [kn(P.w1[key], C1, 9), kn(P.w2[key], C2 * C1, 9), kn(P.w3[key], C3 * C2, 9), kn(P.wf[key], NC * C3, 1)];
+  }
+  /* run one digit through the network and keep everything the drawing needs */
+  function inspect() {
+    const y = net.digit(net.x); net.zero(); snap.prev.set(snap.prob); snap.loss = net.forward(y); net.backward(y); snap.y = y;
+    snap.A[0].set(net.x);
+    [net.z1, net.z2, net.z3].forEach((z, k) => { const a = snap.A[k + 1]; for (let i = 0; i < a.length; i++) a[i] = z[i] > 0 ? z[i] : 0; });
+    snap.D[0].set(net.dx); snap.D[1].set(net.d1); snap.D[2].set(net.d2); snap.D[3].set(net.d3);
+    snap.prob.set(net.prob); snap.dl.set(net.dl); snap.bw = strengths('g');
+    const m = amax(snap.dl); snap.bw.push(Float32Array.from(snap.dl, v => Math.abs(v) / m));
+    for (let k = 0; k < 4; k++) paintStage(k, true);
+  }
+
+  let W = 0, Hc = 0, dpr = 1, sc = 1, compact = false, S = [], NS = 0, NG = 0, wp = [], fwS = null, band = [0, 0, 0, 0], labY = 0;
+  function layout() {
+    const hr = hero.getBoundingClientRect(), sr = stageEl.getBoundingClientRect();
+    W = hr.width; Hc = hr.height; dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(Hc * dpr);
+    const bx = sr.left - hr.left, by = sr.top - hr.top, bw = sr.width, bh = sr.height; band = [bx, by, bw, bh];
+    compact = bw < 720;
+    const G = compact ? {t: [84, 30, 30, 22], g: [[1, 1], [6, 1], [6, 2], [8, 2]], tg: [0, 4, 4, 3.4], cls: 56, loss: 0, gap: 18, lab: 0, H: 200}
+                      : {t: [206, 62, 44, 44], g: [[1, 1], [3, 2], [4, 3], [4, 4]], tg: [0, 10, 10, 10], cls: 130, loss: 150, gap: 60, lab: 30, H: 206};
+    const sw = G.g.map((g, k) => g[1] * G.t[k] + (g[1] - 1) * G.tg[k]);
+    const total = sw.reduce((a, b) => a + b, 0) + G.cls + G.loss + G.gap * (G.loss ? 5 : 4);
+    sc = Math.min(bw / total, (bh - 6) / (G.H + G.lab));
+    let x = bx + (bw - total * sc) / 2; const y0 = by + (bh - (G.H + G.lab) * sc) / 2, H = G.H * sc;
+    S = [];
+    for (let k = 0; k < 4; k++) {
+      const rows = G.g[k][0], cols = G.g[k][1], ts = G.t[k] * sc, tg = G.tg[k] * sc, gh = rows * ts + (rows - 1) * tg, gy = y0 + (H - gh) / 2, u = [];
+      for (let i = 0; i < CNT[k]; i++) {
+        const c = i % cols, r = i / cols | 0, ty = gy + r * (ts + tg);
+        u.push({x: x + c * (ts + tg), y: ty, w: ts, h: ts, lx: x - 3 * sc, rx: x + (sw[k] + 3) * sc, cy: ty + ts / 2 + (c - (cols - 1) / 2) * ts / cols * .62, t: tiles[k][i]});
+      }
+      S.push({x0: x, x1: x + sw[k] * sc, y0: gy, y1: gy + gh, u, tf: -1, tb: -1}); x += (sw[k] + G.gap) * sc;
+    }
+    const pitch = H / NC, cu = [], lw = (compact ? 12 : 18) * sc;
+    for (let k = 0; k < NC; k++) cu.push({x: x + lw, y: y0 + k * pitch + pitch * .19, w: G.cls * sc - lw, h: pitch * .62, lx: x - 3 * sc, rx: x + (G.cls + 5) * sc, cy: y0 + (k + .5) * pitch});
+    S.push({x0: x, x1: x + G.cls * sc, y0, y1: y0 + H, u: cu, tf: -1, tb: -1}); x += (G.cls + G.gap) * sc;
+    if (G.loss) { const lh = 128 * sc, ly = y0 + (H - lh) / 2; S.push({x0: x, x1: x + G.loss * sc, y0: ly, y1: ly + lh, u: [{x, y: ly, w: G.loss * sc, h: lh, lx: x - 3 * sc, rx: x + G.loss * sc, cy: ly + lh / 2}], tf: -1, tb: -1}); }
+    NS = S.length; NG = NS - 1; S.forEach(s => { s.cx = (s.x0 + s.x1) / 2; }); labY = y0 + H + 21 * sc;
+  }
+  /* the wiring between stages, bucketed by how strong each kernel is right now */
+  function buildWires() {
+    fwS = strengths('w'); fwS.push(Float32Array.from({length: NC}, (_, k) => k === snap.y ? 1 : .3));
+    wp = [];
+    for (let g = 0; g < NG; g++) {
+      const b = [new Path2D(), new Path2D(), new Path2D(), new Path2D()], A = S[g].u, Bq = S[g + 1].u, nS = A.length;
+      for (let j = 0; j < Bq.length; j++) for (let i = 0; i < nS; i++) {
+        const st = fwS[g][j * nS + i], p = b[st > .75 ? 3 : st > .5 ? 2 : st > .28 ? 1 : 0], x0 = A[i].rx, y0 = A[i].cy, x3 = Bq[j].lx, y3 = Bq[j].cy, c = (x3 - x0) * .5;
+        p.moveTo(x0, y0); p.bezierCurveTo(x0 + c, y0, x3 - c, y3, x3, y3);
+      }
+      wp.push(b);
+    }
+  }
+  const PB = [[], [], []];
+  function pulses(g, u, str, dir, col) {
+    const A = S[g].u, Bq = S[g + 1].u, nS = A.length, ds = Math.max(1.7, 2.4 * sc);
+    PB[0].length = PB[1].length = PB[2].length = 0;
+    for (let j = 0; j < Bq.length; j++) for (let i = 0; i < nS; i++) {
+      const st = str[j * nS + i]; if (st < .2) continue;
+      const x0 = A[i].rx, y0 = A[i].cy, dx = Bq[j].lx - x0, dy = Bq[j].cy - y0;
+      for (let t = 0; t < 3; t++) {
+        const uu = u - dir * t * .075; if (uu <= 0 || uu >= 1) continue;
+        const a = st * (1 - t * .3), b = PB[a > .66 ? 2 : a > .36 ? 1 : 0], u2 = uu * uu;
+        b.push(x0 + dx * (1.5 * uu - 1.5 * u2 + u2 * uu) - ds / 2, y0 + dy * (3 * u2 - 2 * u2 * uu) - ds / 2);
+      }
+    }
+    for (let l = 0; l < 3; l++) { const b = PB[l]; if (!b.length) continue; ctx.fillStyle = 'rgba(' + col + ',' + [.4, .7, 1][l] + ')'; ctx.beginPath(); for (let i = 0; i < b.length; i += 2) ctx.rect(b[i], b[i + 1], ds, ds); ctx.fill(); }
+  }
+  const rr = (x, y, w, h, r) => { ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h); };
+  const font = (wt, px, stretch) => { ctx.font = wt + ' ' + px + 'px Anybody, Arial, sans-serif'; try { ctx.fontStretch = stretch; } catch (e) {} };
+  const hist = []; let lastLoss = 2.3;
+
+  function draw(tau) {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, Hc);
+    const tb0 = TF + TH, tu0 = tb0 + TB, X0 = S[0].x0 - 16 * sc, X1 = S[NS - 1].x1 + 16 * sc;
+    const xf = X0 + (X1 - X0) * Math.min(1, tau / TF), back = tau >= tb0, xb = X1 - (X1 - X0) * Math.min(1, Math.max(0, (tau - tb0) / TB));
+    const upd = Math.min(1, Math.max(0, (tau - tu0) / TU)), gfade = 1 - Math.min(1, upd / .65), gs = Math.min(1, .42 + snap.loss / 1.2);
+    for (let k = 0; k < NS; k++) {
+      const s = S[k];
+      if (s.tf < 0 && xf >= s.cx) { s.tf = tau; if (k < 4) paintStage(k, false); }
+      if (s.tb < 0 && back && xb <= s.cx) s.tb = tau;
+    }
+    if (phase) { const on = back ? 'b' : 'f'; if (phase.dataset.on !== on) phase.dataset.on = on; }
+
+    ctx.lineWidth = Math.max(.6, .85 * sc);
+    for (let g = 0; g < NG; g++) for (let l = 0; l < 4; l++) { ctx.strokeStyle = 'rgba(' + MINT + ',' + WA[l] + ')'; ctx.stroke(wp[g][l]); }
+    if (upd > 0 && upd < 1) { ctx.strokeStyle = 'rgba(' + HOT + ',' + Math.sin(upd * Math.PI) * .5 + ')'; for (let g = 0; g < NG; g++) { ctx.stroke(wp[g][3]); ctx.stroke(wp[g][2]); } }
+    for (let g = 0; g < NG; g++) {
+      const a = S[g].x1, b = S[g + 1].x0;
+      if (!back && xf > a && xf < b) pulses(g, (xf - a) / (b - a), fwS[g], 1, MINT);
+      if (back && tau < tu0 && xb > a && xb < b) pulses(g, (xb - a) / (b - a), snap.bw[g], -1, HOT);
+    }
+
+    ctx.imageSmoothingEnabled = false;
+    for (let k = 0; k < 4; k++) {
+      const s = S[k], lit = s.tf >= 0, fl = lit ? Math.exp(-(tau - s.tf) / .16) : 0, ga = s.tb >= 0 ? Math.min(1, (tau - s.tb) / .12) * gfade * gs * (k ? 1 : .85) : 0, rad = Math.min(7 * sc, s.u[0].w * .16);
+      for (const u of s.u) {
+        ctx.save(); rr(u.x, u.y, u.w, u.h, rad); ctx.clip();
+        ctx.globalAlpha = lit ? 1 : .36; ctx.drawImage(u.t.act, u.x, u.y, u.w, u.h);
+        if (fl > .02) { ctx.globalAlpha = fl * .34; ctx.fillStyle = '#dffff8'; ctx.fillRect(u.x, u.y, u.w, u.h); }
+        if (ga > .01) { ctx.globalAlpha = ga; ctx.drawImage(u.t.grad, u.x, u.y, u.w, u.h); }
+        ctx.restore();
+        rr(u.x, u.y, u.w, u.h, rad); ctx.lineWidth = 1; ctx.strokeStyle = ga > .3 ? 'rgba(' + HOT + ',' + (.25 + .45 * ga) + ')' : 'rgba(' + MINT + ',' + (lit ? .34 : .16) + ')'; ctx.stroke();
+      }
+    }
+
+    const cs = S[4], clit = cs.tf >= 0, e = clit ? Math.min(1, (tau - cs.tf) / .26) : 0, ee = e * e * (3 - 2 * e), cga = cs.tb >= 0 ? Math.min(1, (tau - cs.tb) / .12) * gfade : 0;
+    let best = 0; for (let k = 1; k < NC; k++) if (snap.prob[k] > snap.prob[best]) best = k;
+    font(600, Math.max(9, cs.u[0].h * 1.08), 'condensed'); ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+    for (let k = 0; k < NC; k++) {
+      const u = cs.u[k], p = snap.prev[k] + (snap.prob[k] - snap.prev[k]) * ee, isY = k === snap.y;
+      ctx.fillStyle = 'rgba(' + (isY ? IVORY + ',1' : MINT + ',.6') + ')'; ctx.fillText(String(k), cs.x0, u.cy + 1);
+      ctx.fillStyle = 'rgba(' + MINT + ',.1)'; rr(u.x, u.y, u.w, u.h, u.h / 2); ctx.fill();
+      ctx.fillStyle = 'rgba(' + (clit && k === best ? IVORY + ',.96' : MINT + ',' + (clit ? .8 : .4)) + ')'; rr(u.x, u.y, Math.max(u.h, u.w * p), u.h, u.h / 2); ctx.fill();
+      if (isY) { ctx.strokeStyle = 'rgba(' + IVORY + ',.85)'; ctx.lineWidth = 1.2; rr(u.x - 2.5, u.y - 2.5, u.w + 5, u.h + 5, u.h / 2 + 2.5); ctx.stroke(); }
+      if (cga > .01) { ctx.fillStyle = 'rgba(' + HOT + ',' + cga * .95 + ')'; rr(u.x, u.y + u.h * .3, Math.max(2, u.w * Math.abs(snap.dl[k])), u.h * .4, u.h * .2); ctx.fill(); }
+    }
+
+    if (NS > 5) {
+      const ls = S[5], u = ls.u[0], lit = ls.tf >= 0, hb = ls.tb >= 0 ? gfade : 0;
+      rr(u.x, u.y, u.w, u.h, 10 * sc); ctx.fillStyle = 'rgba(10,44,52,.86)'; ctx.fill(); ctx.lineWidth = 1; ctx.strokeStyle = hb > .05 ? 'rgba(' + HOT + ',' + (.3 + .6 * hb) + ')' : 'rgba(' + MINT + ',' + (lit ? .4 : .2) + ')'; ctx.stroke();
+      font(700, 27 * sc, 'normal'); ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+      ctx.fillStyle = 'rgba(' + IVORY + ',' + (lit ? 1 : .4) + ')'; ctx.fillText((lit ? snap.loss : lastLoss).toFixed(2), u.x + 14 * sc, u.y + 40 * sc);
+      const n = hist.length, gx = u.x + 14 * sc, gw = u.w - 28 * sc, gy = u.y + 56 * sc, gh = u.h - 72 * sc;
+      ctx.fillStyle = 'rgba(' + MINT + ',.22)'; ctx.fillRect(gx, gy + gh, gw, 1);
+      if (n > 1) {
+        ctx.beginPath(); let px = 0, py = 0;
+        for (let i = 0; i < n; i++) { px = gx + gw * i / (HN - 1); py = gy + gh * (1 - Math.min(1, hist[i] / 2.4)); if (i) ctx.lineTo(px, py); else ctx.moveTo(px, py); }
+        ctx.strokeStyle = 'rgba(' + MINT + ',.95)'; ctx.lineWidth = 1.6; ctx.lineJoin = 'round'; ctx.stroke();
+        ctx.beginPath(); ctx.arc(px, py, 3 * sc, 0, 6.2832); ctx.fillStyle = 'rgba(' + IVORY + ',1)'; ctx.fill();
+      }
+    }
+    if (!compact) {
+      font(500, Math.max(11, 12.5 * sc), 'condensed'); ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = 'rgba(163,184,182,.92)';
+      for (let k = 0; k < NS; k++) ctx.fillText(LAB[k], S[k].cx, labY);
+    }
+    const fx = !back && tau < TF ? xf : back && tau < tu0 ? xb : -1;
+    if (fx >= 0) {
+      const col = back ? HOT : MINT, top = band[1] + 2, bot = compact ? band[1] + band[3] - 2 : labY - 16 * sc, w = 46 * sc * (back ? 1 : -1), g = ctx.createLinearGradient(fx, 0, fx + w, 0);
+      g.addColorStop(0, 'rgba(' + col + ',.17)'); g.addColorStop(1, 'rgba(' + col + ',0)');
+      ctx.fillStyle = g; ctx.fillRect(Math.min(fx, fx + w), top, Math.abs(w), bot - top);
+      ctx.fillStyle = 'rgba(' + col + ',.75)'; ctx.fillRect(fx - .75, top, 1.5, bot - top);
+    }
+  }
+
+  const rstep = document.getElementById('rstep'), rloss = document.getElementById('rloss'), racc = document.getElementById('racc');
+  const readout = () => { if (!rstep) return; rstep.textContent = net.step.toLocaleString('en-US'); rloss.textContent = net.loss.toFixed(2); racc.textContent = Math.round(net.acc * 100) + '%'; };
+  let tau = 0, done = 0, cycles = 0, run = false, onScreen = true, last = 0;
+  function begin() { lastLoss = snap.loss; inspect(); S.forEach(s => { s.tf = s.tb = -1; }); buildWires(); tau = 0; done = 0; }
+  function reset() { net.init(); hist.length = 0; cycles = 0; snap.prob.fill(.1); snap.loss = 2.3; readout(); begin(); }
+  function tick(now) {
+    if (!run) return; requestAnimationFrame(tick);
+    tau += Math.min(.05, Math.max(0, (now - last) / 1000)); last = now;
+    const tu0 = TF + TH + TB;
+    if (tau > tu0 && done < KSTEPS) {
+      const want = Math.min(KSTEPS, Math.ceil((tau - tu0) / (TU * .8) * KSTEPS)); let n = 0;
+      while (done < want && n < 3) { net.train(BATCH, LR); done++; n++; }
+      if (n) readout();
+    }
+    if (tau >= TC) { hist.push(net.loss); if (++cycles >= HN) reset(); else begin(); }
+    draw(tau);
+  }
+  const check = () => { const go = onScreen && !document.hidden && !reduce; if (go && !run) { run = true; last = performance.now(); requestAnimationFrame(tick); } else if (!go) run = false; };
+  /* a settled frame for people who asked for no motion: the forward pass, finished */
+  const settled = () => { draw(TF + TH * .9); S.forEach(s => { s.tf = 0; }); draw(TF + TH * .9); };
+  const still = () => { layout(); begin(); if (reduce) settled(); else draw(0); };
+
+  still(); hero.classList.add('on');
+  const live = document.getElementById('live'), btn = document.getElementById('reset');
+  if (live) live.hidden = false;
+  if (btn) { btn.hidden = false; btn.addEventListener('click', () => { reset(); if (reduce) settled(); }); }
+  layout(); begin(); draw(0);
+  if (reduce) { let n = 0; (function pre() { for (let i = 0; i < 8; i++) net.train(BATCH, LR); n += 8; readout(); if (n < 160) setTimeout(pre, 40); else { begin(); settled(); } })(); }
+  if ('IntersectionObserver' in window) new IntersectionObserver(e => { onScreen = e[0].isIntersecting; check(); }).observe(hero);
+  document.addEventListener('visibilitychange', check);
+  if ('ResizeObserver' in window) { let first = true; new ResizeObserver(() => { if (first) { first = false; return; } still(); }).observe(hero); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(still);
+  check();
+})();
+</script>
+</body>
+</html>
